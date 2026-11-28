@@ -6,6 +6,8 @@ FineStella(旧名 Sky Window)の利用者に関わる変更を記録します。
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-11-28
+
 ### 修正
 
 - 地名検索で、表記の違う地名が候補から抜けていたのを直しました。たとえば「駒ケ根」で駒ヶ根市が出ず、警察署だけが出ていました。「ヶ」「ケ」「が」の違い(霞ヶ関と霞が関)や、算用数字と漢数字の違い(梅田1丁目と梅田一丁目)を同じとみなします。入力と表記まで同じ地名は、これまでどおり先に並べます。
@@ -168,7 +170,8 @@ FineStella(旧名 Sky Window)の利用者に関わる変更を記録します。
 - Buy Me a Coffee へのリンクを置きました。
 - 画面の下部に、版の番号と更新履歴へのリンクを表示しました。
 
-[Unreleased]: https://github.com/kazweda/finestella/compare/v0.11.0...HEAD
+[Unreleased]: https://github.com/kazweda/finestella/compare/v0.11.1...HEAD
+[0.11.1]: https://github.com/kazweda/finestella/releases/tag/v0.11.1
 [0.11.0]: https://github.com/kazweda/finestella/releases/tag/v0.11.0
 [0.10.0]: https://github.com/kazweda/finestella/releases/tag/v0.10.0
 [0.9.0]: https://github.com/kazweda/finestella/releases/tag/v0.9.0
