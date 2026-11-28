@@ -6,6 +6,8 @@ FineStella(旧名 Sky Window)の利用者に関わる変更を記録します。
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-11-28
+
 ### 変更
 
 - 地名検索で、スペースやカンマで区切った語を、順番を問わず絞り込みに使うようにしました。たとえば「府中 広島」「広島 府中」「府中、広島県」で広島県府中市が、「浅間温泉 松本」で長野県松本市浅間温泉が見つかります。これまでは「広島県府中」のように県名を前に続けて書いたときしか絞り込めず、ほかの書き方では見つかりませんでした。都道府県名は「県」などを省いても使えます。
@@ -174,7 +176,8 @@ FineStella(旧名 Sky Window)の利用者に関わる変更を記録します。
 - Buy Me a Coffee へのリンクを置きました。
 - 画面の下部に、版の番号と更新履歴へのリンクを表示しました。
 
-[Unreleased]: https://github.com/kazweda/finestella/compare/v0.11.1...HEAD
+[Unreleased]: https://github.com/kazweda/finestella/compare/v0.12.0...HEAD
+[0.12.0]: https://github.com/kazweda/finestella/releases/tag/v0.12.0
 [0.11.1]: https://github.com/kazweda/finestella/releases/tag/v0.11.1
 [0.11.0]: https://github.com/kazweda/finestella/releases/tag/v0.11.0
 [0.10.0]: https://github.com/kazweda/finestella/releases/tag/v0.10.0
