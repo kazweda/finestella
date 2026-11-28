@@ -8,6 +8,8 @@ This English changelog starts at 0.7.0, the first version with an English interf
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-11-28
+
 ### Changed
 
 - Place names typed in Japanese can now be narrowed down with more words separated by spaces or commas, in any order. For example, 府中 広島, 広島 府中 and 府中、広島県 find 府中市 in Hiroshima, and 浅間温泉 松本 finds 浅間温泉 in 松本市. Previously, only a prefecture written right before the name (広島県府中) worked, and other ways of writing found nothing.
@@ -75,7 +77,8 @@ This English changelog starts at 0.7.0, the first version with an English interf
 - When the app added to your home screen is opened after being unused for a while (5 minutes or more), it now reloads automatically if a new version is available. Previously, improvements and fixes might not arrive until you fully closed and reopened the app. The location you were viewing stays open.
 - The deployment ID (e.g. `(82d4eef)`) is now shown next to the version number at the bottom of the page, so you can tell which version is running.
 
-[Unreleased]: https://github.com/kazweda/finestella/compare/v0.11.1...HEAD
+[Unreleased]: https://github.com/kazweda/finestella/compare/v0.12.0...HEAD
+[0.12.0]: https://github.com/kazweda/finestella/releases/tag/v0.12.0
 [0.11.1]: https://github.com/kazweda/finestella/releases/tag/v0.11.1
 [0.11.0]: https://github.com/kazweda/finestella/releases/tag/v0.11.0
 [0.10.0]: https://github.com/kazweda/finestella/releases/tag/v0.10.0
