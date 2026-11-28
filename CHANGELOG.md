@@ -8,6 +8,12 @@ This English changelog starts at 0.7.0, the first version with an English interf
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-11-28
+
+### Fixed
+
+- Place names typed in Japanese could miss places spelled differently, such as 駒ヶ根 for 駒ケ根 or 梅田一丁目 for 梅田1丁目. These spellings are now treated as the same. Places spelled as typed still come first.
+
 ## [0.11.0] - 2026-11-25
 
 ### Changed
@@ -65,7 +71,8 @@ This English changelog starts at 0.7.0, the first version with an English interf
 - When the app added to your home screen is opened after being unused for a while (5 minutes or more), it now reloads automatically if a new version is available. Previously, improvements and fixes might not arrive until you fully closed and reopened the app. The location you were viewing stays open.
 - The deployment ID (e.g. `(82d4eef)`) is now shown next to the version number at the bottom of the page, so you can tell which version is running.
 
-[Unreleased]: https://github.com/kazweda/finestella/compare/v0.11.0...HEAD
+[Unreleased]: https://github.com/kazweda/finestella/compare/v0.11.1...HEAD
+[0.11.1]: https://github.com/kazweda/finestella/releases/tag/v0.11.1
 [0.11.0]: https://github.com/kazweda/finestella/releases/tag/v0.11.0
 [0.10.0]: https://github.com/kazweda/finestella/releases/tag/v0.10.0
 [0.9.0]: https://github.com/kazweda/finestella/releases/tag/v0.9.0
