@@ -97,6 +97,47 @@
     return picked;
   }
 
+  // --- Narrowing down by words (#140) ---
+  // GSI searches "府中 広島" mostly by its first word, and returns none that contain the whole input.
+  // So a query split by spaces or commas is searched word by word here, and the prefectures are used to
+  // narrow the results down, in any order ("広島 府中", "府中、広島県", "浅間温泉 松本").
+  const SEPARATORS = /[\s,、，]+/;
+  // At most this many place words (prefectures not counted), one GSI request each.
+  const MAX_PLACE_WORDS = 2;
+  // "広島" or "広島県", "東京" or "東京都", "北海道".
+  const prefOf = (word) => PREFS.find((p) => p === word || p.replace(/[都府県]$/, '') === word) || null;
+
+  // { places, prefs } for a query of 2 words or more, with 1 or 2 place words; otherwise null
+  // (searched as before).
+  function splitWords(query) {
+    const words = String(query).normalize('NFKC').split(SEPARATORS).filter(Boolean);
+    if (words.length < 2) return null;
+    const prefs = words.map(prefOf).filter(Boolean);
+    const places = words.filter((w) => !prefOf(w));
+    if (!places.length || places.length > MAX_PLACE_WORDS) return null;
+    return { places, prefs };
+  }
+
+  // featureLists[i]: GSI's results for places[i]. Each list is ranked by its own word, and only the places
+  // whose label has the other place words and one of the prefectures are kept. Then the lists are merged:
+  // the matching places (strong) first, then the others, dropping places within about 1 km of one above.
+  function rankGsiByWords(featureLists, { places, prefs }, limit = 6) {
+    const ranked = places.flatMap((word, i) => {
+      const others = places.filter((_, j) => j !== i).map(matchKey);
+      return rankGsiResults(featureLists[i], word, Infinity).filter((r) => {
+        const label = matchKey(r.label);
+        return others.every((o) => label.includes(o)) && (!prefs.length || prefs.some((p) => r.label.includes(p)));
+      });
+    });
+    const picked = [];
+    for (const r of [...ranked.filter((r) => r.strong), ...ranked.filter((r) => !r.strong)]) {
+      if (picked.some((p) => Math.abs(p.lat - r.lat) < 0.01 && Math.abs(p.lon - r.lon) < 0.01)) continue;
+      picked.push(r);
+      if (picked.length >= limit) break;
+    }
+    return picked;
+  }
+
   // --- 地点の URL ---
   // ?lat=35.953&lon=138.473&name=野辺山&z=8 の形式。name と z は省略できる。
   // 以前の #35.953,138.473 の形式も読めるようにする(ブックマーク済みの URL のため)。
@@ -186,7 +227,7 @@
   const isSamePlace = (a, b) => Boolean(a && b) && a.lat.toFixed(3) === b.lat.toFixed(3) && a.lon.toFixed(3) === b.lon.toFixed(3);
 
   root.Places = {
-    rankGsiResults, prefFromCode, parsePlaceUrl, placeQuery, formatCoords, parseCoords, googleMapsUrl,
+    rankGsiResults, splitWords, rankGsiByWords, prefFromCode, parsePlaceUrl, placeQuery, formatCoords, parseCoords, googleMapsUrl,
     roundLocation, parseHome, serializeHome, isSamePlace,
   };
 })(globalThis);

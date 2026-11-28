@@ -165,3 +165,27 @@ test('URL と同じ小数点以下3桁まで同じなら同じ地点とみなす
   assert.ok(!P.isSamePlace({ lat: 33.9457, lon: 132.85 }, { lat: 33.9477, lon: 132.85 }));
   assert.ok(!P.isSamePlace(null, { lat: 1, lon: 1 }));
 });
+
+test('入力を地名の語と県名に分ける。分けないときは null(#140)', () => {
+  assert.deepEqual(P.splitWords('府中 広島'), { places: ['府中'], prefs: ['広島県'] });
+  assert.deepEqual(P.splitWords('東京、府中'), { places: ['府中'], prefs: ['東京都'] });
+  assert.deepEqual(P.splitWords('札幌,北海道'), { places: ['札幌'], prefs: ['北海道'] });
+  assert.deepEqual(P.splitWords('京都府　宇治'), { places: ['宇治'], prefs: ['京都府'] });
+  assert.deepEqual(P.splitWords('浅間温泉 松本 長野'), { places: ['浅間温泉', '松本'], prefs: ['長野県'] });
+  assert.deepEqual(P.splitWords('札幌 ドーム'), { places: ['札幌', 'ドーム'], prefs: [] });
+  // 1 word, prefectures only, or 3 place words or more.
+  for (const q of ['府中', ' 府中 ', '長野 東京', '松本 浅間温泉 公園']) assert.equal(P.splitWords(q), null, q);
+});
+
+test('語ごとの候補を、ほかの語と県名を含むものに絞り、合う地名を先にしてまとめる(#140)', () => {
+  const split = { places: ['松本', '浅間温泉'], prefs: ['長野県'] };
+  const results = P.rankGsiByWords([
+    [feature('山形県新庄市松本', 140.3, 38.76), feature('松本警察署松本市浅間温泉交番', 137.99, 36.262, { addressCode: '20202', dataSource: '3' })],
+    [feature('長野県松本市浅間温泉', 137.99, 36.26), feature('浅間温泉', 138.5, 36.4, { addressCode: '10421', dataSource: '4' })],
+  ], split);
+  // The police box (weak, from 松本) is within 1 km of the town (strong, from 浅間温泉), which comes first.
+  assert.deepEqual(results.map((r) => [r.label, r.strong]), [['長野県松本市浅間温泉', true]]);
+  // Other spellings of the words are kept (#141).
+  assert.deepEqual(P.rankGsiByWords([[feature('長野県駒ヶ根市', 137.93, 35.73)]], { places: ['駒ケ根'], prefs: ['長野県'] })
+    .map((r) => r.label), ['長野県駒ヶ根市']);
+});
