@@ -54,6 +54,36 @@ test('全角英数字や空白の違いを無視し、件数を絞る', () => {
   assert.deepEqual(P.rankGsiResults(many, ''), []);
 });
 
+test('国土地理院と同じく、ヶ・ケ・が・ガと、算用数字・漢数字の違いを無視する(#141)', () => {
+  const komagane = [
+    feature('長野県駒ヶ根市', 137.934, 35.729),
+    feature('駒ケ根警察署', 137.93, 35.74, { addressCode: '20210', dataSource: '3' }),
+  ];
+  assert.deepEqual(P.rankGsiResults(komagane, '駒ケ根').map((r) => [r.label, r.strong]),
+    [['長野県駒ヶ根市', true], ['駒ケ根警察署、長野県', false]]);
+  assert.equal(P.rankGsiResults([feature('東京都千代田区霞が関', 139.75, 35.675)], '霞ヶ関')[0].name, '千代田区霞が関');
+  assert.equal(P.rankGsiResults([feature('猪の鼻ガ岳', 133.9, 34.0, { addressCode: '36489', dataSource: '4' })], '猪の鼻ヶ岳').length, 1);
+  // ヵ is not the same for GSI either.
+  assert.deepEqual(P.rankGsiResults([feature('八ヶ岳', 138.37, 35.97, { addressCode: '20303', dataSource: '4' })], '八ヵ岳'), []);
+
+  // Among the places that match, the ones spelled as typed come first, even if ranked lower.
+  const jiyugaoka = [
+    feature('北海道千歳市自由ケ丘', 141.65, 42.82),
+    feature('東京都目黒区自由が丘', 139.67, 35.61),
+    feature('自由が丘本町三丁目', 134.9, 34.8, { addressCode: '28214', dataSource: '5' }),
+    feature('東京都目黒区自由ケ丘駅前', 139.668, 35.607, { addressCode: '13110', dataSource: '1' }),
+  ];
+  assert.deepEqual(P.rankGsiResults(jiyugaoka, '自由が丘').map((r) => r.label),
+    ['東京都目黒区自由が丘', '自由が丘本町三丁目、兵庫県', '北海道千歳市自由ケ丘']);
+  assert.deepEqual(P.rankGsiResults(jiyugaoka, '自由ケ丘').map((r) => r.label),
+    ['北海道千歳市自由ケ丘', '東京都目黒区自由が丘', '自由が丘本町三丁目、兵庫県']);
+
+  const umeda = [feature('大阪府大阪市北区梅田一丁目', 135.497, 34.70), feature('北海道札幌市中央区北十一条西', 141.35, 43.07)];
+  assert.equal(P.rankGsiResults(umeda, '大阪市北区梅田1丁目')[0].label, '大阪府大阪市北区梅田一丁目');
+  assert.equal(P.rankGsiResults(umeda, '北11条西')[0].label, '北海道札幌市中央区北十一条西');
+  assert.equal(P.rankGsiResults([feature('西１１丁目駅', 141.34, 43.06, { addressCode: '1101', dataSource: '1' })], '西十一丁目')[0].name, '西11丁目駅');
+});
+
 test('市区町村コードから都道府県を求める', () => {
   assert.equal(P.prefFromCode('3203'), '岩手県');
   assert.equal(P.prefFromCode(1106), '北海道');

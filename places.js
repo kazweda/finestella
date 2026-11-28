@@ -16,6 +16,23 @@
   }
 
   const normalize = (s) => String(s).normalize('NFKC').replace(/\s+/g, '');
+
+  // Numbers up to 9999 in kanji, the way GSI writes them in addresses (11 → 十一, 105 → 百五).
+  const KANJI_DIGITS = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+  function toKanjiNumber(digits) {
+    const n = Number(digits);
+    if (n === 0 || n > 9999 || digits.startsWith('0')) return digits;
+    return [[1000, '千'], [100, '百'], [10, '十'], [1, '']].map(([unit, name]) => {
+      const d = Math.floor(n / unit) % 10;
+      if (!d) return '';
+      return (d === 1 && unit > 1 ? '' : KANJI_DIGITS[d]) + name;
+    }).join('');
+  }
+  // For comparing the input with GSI's titles only (#141). GSI treats these spellings as the same and
+  // returns, e.g., "駒ヶ根市" for "駒ケ根" and "梅田一丁目" for "梅田1丁目". Both sides are converted the same way,
+  // so the shown names stay as GSI returns them.
+  const matchKey = (s) => normalize(s).replace(/[ヶケがガ]/g, 'ヶ').replace(/\d+/g, toKanjiNumber);
+
   const stripPref = (title) => {
     const pref = PREFS.find((p) => title.startsWith(p));
     return pref ? title.slice(pref.length) : title;
@@ -41,23 +58,29 @@
   // 国土地理院の地名検索は、入力の一部(「高縄山」に対する「高」など)だけが合う地名も返す。
   // 入力をそのまま含むものに絞り、市や名前が一致する地名を上にして、ほぼ同じ地点の重複を除く。
   function rankGsiResults(features, query, limit = 6) {
-    const q = normalize(query);
+    const q = matchKey(query);
     if (!q) return [];
+    const literal = normalize(query);
     const ranked = (features || [])
       .map((f, i) => {
         const props = f.properties || {};
         const title = normalize(props.title || '');
+        const key = matchKey(title);
         const isAddress = props.dataSource == null;
         const [lon, lat] = f.geometry.coordinates;
         return {
-          title, isAddress, lat, lon, i,
-          key: rankKey(title, isAddress, props.dataSource, q),
+          title, isAddress, lat, lon, i, matched: key.includes(q),
+          key: rankKey(key, isAddress, props.dataSource, q),
+          // Among the places that match (strong) and among the others, the ones spelled as typed come first,
+          // so "自由が丘" keeps the same places as before above the many "自由ケ丘" (#141).
+          spelled: title.includes(literal) ? 0 : 1,
           source: SOURCE_ORDER[props.dataSource ?? ''] ?? 5,
           pref: isAddress ? '' : prefFromCode(props.addressCode),
         };
       })
-      .filter((r) => r.title.includes(q) && Number.isFinite(r.lat) && Number.isFinite(r.lon))
-      .sort((a, b) => a.key - b.key || a.source - b.source || a.i - b.i);
+      .filter((r) => r.matched && Number.isFinite(r.lat) && Number.isFinite(r.lon))
+      .sort((a, b) => (a.key > STRONG_KEY) - (b.key > STRONG_KEY) || a.spelled - b.spelled
+        || a.key - b.key || a.source - b.source || a.i - b.i);
 
     const picked = [];
     for (const r of ranked) {
