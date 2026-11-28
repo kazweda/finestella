@@ -107,13 +107,27 @@
   const KATAKANA_COUNT = 20;
 
   // fetchJson: URL から JSON を取る関数。lang: 画面の言語。t: 文言。rankGsiResults: places.js の並べ替え。
+  // splitWords, rankGsiByWords: places.js の、語に分けて探すための処理(#140)。渡さなければ語に分けない。
   // logError: 片方の検索が失敗しても続けるときに、失敗を記録する関数。
-  function create({ fetchJson, lang, t, rankGsiResults, logError = () => {} }) {
+  function create({ fetchJson, lang, t, rankGsiResults, splitWords, rankGsiByWords, logError = () => {} }) {
+    const fetchGsi = (q) => fetchJson(`${GSI_SEARCH}?${new URLSearchParams({ q })}`);
+
     // 国内の地名は国土地理院で探す。Open-Meteo は「札幌」「高縄山」のような日本語の地名を
     // 見つけられないことが多いため、国土地理院に合う地名がないとき(主に海外)だけ併用する。
+    // 入力のままで合う地名がなく、スペースやカンマで区切った日本語なら、語ごとに探して絞り込む(#140)。
+    // 国土地理院への問い合わせは最大3回(入力のまま1回と、地名の語2つまで)。
+    // 待つのは2段階まで(語ごとの問い合わせは並行)。
     async function geocodeGsi(name) {
-      const data = await fetchJson(`${GSI_SEARCH}?${new URLSearchParams({ q: name })}`);
-      return rankGsiResults(data, name);
+      const results = rankGsiResults(await fetchGsi(name), name);
+      const split = results.some((r) => r.strong) || !splitWords || !JAPANESE.test(name) ? null : splitWords(name);
+      if (!split) return results;
+      try {
+        const byWords = rankGsiByWords(await Promise.all(split.places.map(fetchGsi)), split);
+        return byWords.length ? byWords : results;
+      } catch (err) {
+        logError(err); // 入力のままで見つかった候補(施設など)は残す
+        return results;
+      }
     }
 
     // Open-Meteo's raw results.

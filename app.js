@@ -12,7 +12,7 @@
     buildGrid, localToEpoch, skyPeriods, wrapLon, currentIndex, reindexTime,
   } = window.Forecast;
   const {
-    rankGsiResults, parsePlaceUrl, placeQuery, formatCoords, googleMapsUrl, roundLocation,
+    rankGsiResults, splitWords, rankGsiByWords, parsePlaceUrl, placeQuery, formatCoords, googleMapsUrl, roundLocation,
     parseHome, serializeHome, isSamePlace,
   } = window.Places;
 
@@ -532,7 +532,7 @@
   // Place names are searched with search.js. Returns close() for selectPlace().
   function setupSearch() {
     const { searchPlaces } = window.Search.create({
-      fetchJson: api.fetchJson, lang: LANG, t, rankGsiResults, logError: console.error,
+      fetchJson: api.fetchJson, lang: LANG, t, rankGsiResults, splitWords, rankGsiByWords, logError: console.error,
     });
     return window.SearchBox.setup({
       form: el.search, input: el.searchInput, list: el.searchResults, searchPlaces, t, coordName,

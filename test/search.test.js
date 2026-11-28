@@ -7,7 +7,7 @@ require('../api.js');
 const { Search, Places, I18n, Api } = globalThis;
 
 // 国土地理院・Open-Meteo・Nominatim の代わり。呼ばれた先と URL・打ち切りの時間を記録する。
-// openMeteo は候補の配列か、入力(name)から候補の配列を返す関数。
+// gsi と openMeteo は候補の配列か、入力(q、name)から候補の配列を返す関数。gsiFails は true か、失敗させる入力。
 function fakeFetchJson({ gsi = [], openMeteo = [], nominatim = [], gsiFails = false, nominatimError = null, openMeteoFails = null } = {}) {
   const calls = [];
   const requests = [];
@@ -17,8 +17,9 @@ function fakeFetchJson({ gsi = [], openMeteo = [], nominatim = [], gsiFails = fa
     calls.push(host);
     requests.push({ host, params: u.searchParams, timeoutMs: options.timeoutMs });
     if (host === 'gsi') {
-      if (gsiFails) throw new Error('GSI down');
-      return gsi;
+      const q = u.searchParams.get('q');
+      if (gsiFails === true || gsiFails === q) throw new Error('GSI down');
+      return typeof gsi === 'function' ? gsi(q) : gsi;
     }
     if (host === 'nominatim') {
       if (nominatimError) throw nominatimError;
@@ -37,7 +38,10 @@ const gsiFeature = (title, lon, lat, props = {}) => ({
 });
 const meteo = (name, admin1, country, latitude, longitude) => ({ name, admin1, country, latitude, longitude });
 
-const search = (lang, fake) => Search.create({ fetchJson: fake.fetchJson, lang, t: I18n.create(lang).t, rankGsiResults: Places.rankGsiResults }).searchPlaces;
+const search = (lang, fake, options = {}) => Search.create({
+  fetchJson: fake.fetchJson, lang, t: I18n.create(lang).t,
+  rankGsiResults: Places.rankGsiResults, splitWords: Places.splitWords, rankGsiByWords: Places.rankGsiByWords, ...options,
+}).searchPlaces;
 
 test('英語で、日本語を含まない地名は Open-Meteo だけで探す', async () => {
   const fake = fakeFetchJson({ openMeteo: [meteo('Mauna Kea', 'Hawaii', 'United States', 19.82, -155.47)] });
@@ -309,4 +313,78 @@ test('英語の画面では、カタカナでも探し直さない', async () =>
   const fake = fakeFetchJson({ openMeteo: prefixSearch });
   assert.deepEqual(await search('en', fake)('マウナケア'), []);
   assert.deepEqual(openMeteoNames(fake), ['マウナケア']);
+});
+
+// --- Narrowing down by words (#140) ---
+// A fake GSI that, like the real one, searches a query of several words mostly by its first word.
+const GSI_PLACES = {
+  府中: [
+    gsiFeature('東京都府中市', 139.48, 35.67),
+    gsiFeature('広島県府中市', 133.24, 34.57),
+    gsiFeature('府中大川', 132.5, 34.4, { addressCode: '34302', dataSource: '4' }),
+  ],
+  広島: [gsiFeature('広島県広島市', 132.46, 34.39), gsiFeature('新潟県妙高市広島', 138.2, 37.0)],
+  松本: [gsiFeature('山形県新庄市松本', 140.3, 38.76), gsiFeature('長野県松本市', 137.97, 36.24)],
+  浅間温泉: [gsiFeature('長野県松本市浅間温泉', 137.99, 36.26), gsiFeature('浅間温泉郵便局', 137.991, 36.261, { addressCode: '20202', dataSource: '3' })],
+  東京タワー: [gsiFeature('東京タワー', 139.745, 35.659, { addressCode: '13103', dataSource: '1' })],
+};
+const firstWordGsi = (q) => GSI_PLACES[q.normalize('NFKC').split(/[\s,、，]+/)[0]] || [];
+const gsiQueries = (fake) => fake.requests.filter((r) => r.host === 'gsi').map((r) => r.params.get('q'));
+
+test('県名を前後どちらに書いても、区切りがスペースでもカンマでも、語ごとに探して県で絞り込む', async () => {
+  for (const input of ['府中 広島', '広島 府中', '府中 広島県', '府中、広島', '府中　広島', '広島,府中']) {
+    const fake = fakeFetchJson({ gsi: firstWordGsi });
+    const results = await search('ja', fake)(input);
+    assert.equal(results[0].label, '広島県府中市', input);
+    assert.ok(results.every((r) => r.label.includes('広島県')), input);
+    // The input as typed, then 府中 alone (広島 is used only to narrow the results down).
+    assert.deepEqual(gsiQueries(fake), [input, '府中'], input);
+    assert.deepEqual(fake.calls, ['gsi', 'gsi'], input);
+  }
+});
+
+test('地名の語どうしでも絞り込み、語ごとの問い合わせは並行して行う', async () => {
+  const fake = fakeFetchJson({ gsi: firstWordGsi });
+  let pending = 0;
+  let most = 0;
+  const fetchJson = async (url, ...rest) => {
+    most = Math.max(most, ++pending);
+    try { return await fake.fetchJson(url, ...rest); } finally { pending--; }
+  };
+  const results = await search('ja', { fetchJson })('長野 松本 浅間温泉');
+  assert.deepEqual(results.map((r) => r.label), ['長野県松本市浅間温泉']);
+  // At most 3 requests to GSI: the input as typed, then the 2 place words at the same time.
+  assert.deepEqual(gsiQueries(fake), ['長野 松本 浅間温泉', '松本', '浅間温泉']);
+  assert.equal(most, 2);
+});
+
+test('入力のままで合う地名があれば、語に分けない', async () => {
+  const fake = fakeFetchJson({ gsi: (q) => (q === '東京 タワー' ? GSI_PLACES.東京タワー : []) });
+  const results = await search('ja', fake)('東京 タワー');
+  assert.deepEqual(gsiQueries(fake), ['東京 タワー']);
+  assert.equal(results[0].label, '東京タワー、東京都');
+});
+
+test('地名の語が3つ以上か、県名だけか、日本語を含まない入力は、語に分けない', async () => {
+  for (const input of ['松本 浅間温泉 公園', '長野 東京', 'Springfield, Oregon']) {
+    const fake = fakeFetchJson({ gsi: firstWordGsi });
+    await search('ja', fake)(input);
+    assert.deepEqual(gsiQueries(fake), [input], input);
+  }
+});
+
+test('語に分けても見つからなければ、今までどおり海外を探す', async () => {
+  const fake = fakeFetchJson({ gsi: firstWordGsi, openMeteo: [] });
+  assert.deepEqual(await search('ja', fake)('府中 沖縄'), []);
+  assert.deepEqual(fake.calls, ['gsi', 'gsi', 'open-meteo']);
+});
+
+test('語ごとの問い合わせに失敗しても、入力のままで見つかった候補は残す', async () => {
+  const errors = [];
+  // A facility only (weak), so the words are searched too.
+  const post = [gsiFeature('浅間温泉松本郵便局', 137.99, 36.26, { addressCode: '20202', dataSource: '3' })];
+  const fake = fakeFetchJson({ gsi: (q) => (q === '浅間温泉 松本' ? post : []), gsiFails: '松本', openMeteo: [] });
+  const results = await search('ja', fake, { logError: (e) => errors.push(e) })('浅間温泉 松本');
+  assert.deepEqual(results.map((r) => r.label), ['浅間温泉松本郵便局、長野県']);
+  assert.equal(errors.length, 1);
 });

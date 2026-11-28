@@ -8,6 +8,10 @@ This English changelog starts at 0.7.0, the first version with an English interf
 
 ## [Unreleased]
 
+### Changed
+
+- Place names typed in Japanese can now be narrowed down with more words separated by spaces or commas, in any order. For example, 府中 広島, 広島 府中 and 府中、広島県 find 府中市 in Hiroshima, and 浅間温泉 松本 finds 浅間温泉 in 松本市. Previously, only a prefecture written right before the name (広島県府中) worked, and other ways of writing found nothing.
+
 ## [0.11.1] - 2026-11-28
 
 ### Fixed
