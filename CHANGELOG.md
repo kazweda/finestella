@@ -8,6 +8,10 @@ This English changelog starts at 0.7.0, the first version with an English interf
 
 ## [Unreleased]
 
+### Added
+
+- A "Feedback" link at the bottom of the page, next to the changelog. It opens a form for bug reports and requests, which you can send without a GitHub account.
+
 ## [0.12.0] - 2026-11-28
 
 ### Changed

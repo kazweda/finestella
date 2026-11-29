@@ -38,6 +38,8 @@
       creditMapOfmHtml: `背景地図:${OFM_CREDIT}`,
       changelog: '更新履歴',
       changelogUrl: 'https://github.com/kazweda/finestella/blob/main/CHANGELOG.ja.md',
+      // One Google Form in both languages takes bug reports and requests from people without a GitHub account (#146).
+      feedback: 'ご意見・不具合の報告',
 
       // --- 地図 ---
       defaultPlace: '野辺山',
@@ -125,6 +127,7 @@
       creditMapOfmHtml: `Base map: ${OFM_CREDIT}`,
       changelog: 'Changelog',
       changelogUrl: 'https://github.com/kazweda/finestella/blob/main/CHANGELOG.md',
+      feedback: 'Feedback',
 
       defaultPlace: 'Nobeyama',
       gsiAttributionHtml: `Modified from ${link('https://maps.gsi.go.jp/development/ichiran.html', 'GSI Tiles')}`,
