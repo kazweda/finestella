@@ -6,6 +6,8 @@ FineStella(旧名 Sky Window)の利用者に関わる変更を記録します。
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-11-29
+
 ### 追加
 
 - 画面下の更新履歴の横に「ご意見・不具合の報告」のリンクを足しました。不具合の報告や要望を、GitHub のアカウントがなくてもフォームから送れます。
@@ -180,7 +182,8 @@ FineStella(旧名 Sky Window)の利用者に関わる変更を記録します。
 - Buy Me a Coffee へのリンクを置きました。
 - 画面の下部に、版の番号と更新履歴へのリンクを表示しました。
 
-[Unreleased]: https://github.com/kazweda/finestella/compare/v0.12.0...HEAD
+[Unreleased]: https://github.com/kazweda/finestella/compare/v0.13.0...HEAD
+[0.13.0]: https://github.com/kazweda/finestella/releases/tag/v0.13.0
 [0.12.0]: https://github.com/kazweda/finestella/releases/tag/v0.12.0
 [0.11.1]: https://github.com/kazweda/finestella/releases/tag/v0.11.1
 [0.11.0]: https://github.com/kazweda/finestella/releases/tag/v0.11.0
