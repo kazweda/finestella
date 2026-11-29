@@ -34,6 +34,7 @@ It is still at an early stage (0.x). The interface is available in English and J
 
 - While the page stays open, "now" follows the clock, and a forecast fetched 30 minutes ago or more is fetched again (the time it was fetched is shown)
 - The language follows your browser settings. Switch with "English / 日本語" at the bottom of the page; your choice is remembered on that device (`lang` in the URL takes priority)
+- Send bug reports and requests with the [feedback form](https://forms.gle/TXp3ga6ANHMdeujy9), linked as "Feedback" at the bottom of the page. No GitHub account is needed. Issues on GitHub are used for development
 
 ## Limitations
 
