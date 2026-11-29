@@ -8,6 +8,8 @@ This English changelog starts at 0.7.0, the first version with an English interf
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-11-29
+
 ### Added
 
 - A "Feedback" link at the bottom of the page, next to the changelog. It opens a form for bug reports and requests, which you can send without a GitHub account.
@@ -81,7 +83,8 @@ This English changelog starts at 0.7.0, the first version with an English interf
 - When the app added to your home screen is opened after being unused for a while (5 minutes or more), it now reloads automatically if a new version is available. Previously, improvements and fixes might not arrive until you fully closed and reopened the app. The location you were viewing stays open.
 - The deployment ID (e.g. `(82d4eef)`) is now shown next to the version number at the bottom of the page, so you can tell which version is running.
 
-[Unreleased]: https://github.com/kazweda/finestella/compare/v0.12.0...HEAD
+[Unreleased]: https://github.com/kazweda/finestella/compare/v0.13.0...HEAD
+[0.13.0]: https://github.com/kazweda/finestella/releases/tag/v0.13.0
 [0.12.0]: https://github.com/kazweda/finestella/releases/tag/v0.12.0
 [0.11.1]: https://github.com/kazweda/finestella/releases/tag/v0.11.1
 [0.11.0]: https://github.com/kazweda/finestella/releases/tag/v0.11.0
