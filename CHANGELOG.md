@@ -8,6 +8,11 @@ This English changelog starts at 0.7.0, the first version with an English interf
 
 ## [Unreleased]
 
+### Changed
+
+- Moved “Clouds over 3 days” above “Best observing windows”, so the slider sits close to the total cloud cover. Changes in cloud cover are easier to follow as you move the slider.
+- Turned the note under “Clouds over 3 days” into a one-line legend of color swatches. That cloud motion is interpolated is still stated in the credits at the bottom.
+
 ## [0.13.0] - 2026-11-29
 
 ### Added
