@@ -27,8 +27,23 @@ It is still at an early stage (0.x). The interface is available in English and J
 - Tap the map or search by name (the map zooms in to level 11, wide enough to see a whole city). Enter "latitude, longitude" (e.g. `35.6812, 139.7671`) in the search box to open that point
 - The location button on the map ("Show clouds at my location") shows the forecast for where you are. Your location is read only when you press the button, and is rounded to about 1 km
 - Save a place as your home to open it next time (a place in the URL takes priority)
-- The place, its name and the zoom level are kept in the URL, so a bookmark or a shared link opens the same view (e.g. `?lat=19.821&lon=-155.468&name=Mauna+Kea&z=10`)
+- The place, its name and the zoom level are kept in the URL, so a bookmark or a shared link opens the same view (e.g. `?lat=19.821&lon=-155.468&name=Mauna+Kea&z=10`; see [Opening from a URL](#opening-from-a-url) for the values)
 - Open the place in Google Maps, or copy its coordinates
+
+### Opening from a URL
+
+When you choose a place, the URL in the address bar is updated, so you can usually just copy it to share. To write a link by hand, use these parameters.
+
+| Parameter | Meaning | Values |
+|---|---|---|
+| `lat` `lon` | Latitude and longitude, used as a pair | Decimal numbers: latitude −85 to 85, longitude −180 to 180 (e.g. `lat=19.821&lon=-155.468`) |
+| `name` | Place name shown in the heading (optional) | Up to 100 characters |
+| `z` | Map zoom (optional) | Whole number from 2 to 11 (values outside are set to the nearest end) |
+| `lang` | Language of the page (optional) | `en` or `ja` |
+
+Example: `https://finestella.com/?lat=19.821&lon=-155.468&name=Mauna+Kea&z=10&lang=en`
+
+If `lat` and `lon` are not valid, the place in the URL is ignored and the page opens your saved home, or else Nobeyama (invalid parameters are removed from the URL).
 
 ### Other
 
