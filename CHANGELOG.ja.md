@@ -6,6 +6,8 @@ FineStella(旧名 Sky Window)の利用者に関わる変更を記録します。
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-02
+
 ### 変更
 
 - 「3日間の雲」を「観測のねらい目」より上に移し、スライダーを全雲量の数字の近くに置きました。スライダーを動かしたときの雲量の変化を追いやすくなります。
@@ -187,7 +189,8 @@ FineStella(旧名 Sky Window)の利用者に関わる変更を記録します。
 - Buy Me a Coffee へのリンクを置きました。
 - 画面の下部に、版の番号と更新履歴へのリンクを表示しました。
 
-[Unreleased]: https://github.com/kazweda/finestella/compare/v0.13.0...HEAD
+[Unreleased]: https://github.com/kazweda/finestella/compare/v0.14.0...HEAD
+[0.14.0]: https://github.com/kazweda/finestella/releases/tag/v0.14.0
 [0.13.0]: https://github.com/kazweda/finestella/releases/tag/v0.13.0
 [0.12.0]: https://github.com/kazweda/finestella/releases/tag/v0.12.0
 [0.11.1]: https://github.com/kazweda/finestella/releases/tag/v0.11.1
