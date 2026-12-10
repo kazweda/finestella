@@ -8,6 +8,10 @@ This English changelog starts at 0.7.0, the first version with an English interf
 
 ## [Unreleased]
 
+### Added
+
+- A "How to use" link at the bottom of the page, before the changelog. It opens the description of the features in the README, including some that are hard to find from the screen, such as entering coordinates or a Plus Code in the search box and opening a place from a URL.
+
 ### Changed
 
 - The map now zooms from level 5 to 12. One more level of zoom makes roads and peak names readable, so a spot in the mountains is easier to choose. Zooming out stops at 5, which shows most of Japan; further out, the clouds would be only a dot and the map would show no city names.
