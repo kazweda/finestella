@@ -1,4 +1,4 @@
-// The search box (#124). A "latitude, longitude" opens that point;
+// The search box (#124). A "latitude, longitude" or a Plus Code (#158) opens that point;
 // anything else is searched as a place name (search.js) and the results are listed.
 // It touches the page, so it is kept apart from search.js, which can be tested in Node.
 // Used as globalThis.SearchBox in the browser.
@@ -10,7 +10,7 @@
   // errorMessage: the message for a failed search. choose: opens the chosen place.
   // Returns close() for selectPlace().
   function setup({ form, input, list, searchPlaces, t, coordName, errorMessage, choose }) {
-    const { parseCoords } = root.Places;
+    const { parseCoords, parsePlusCode, plusCodePlace } = root.Places;
 
     // Each search gets a number, so a late result from an earlier search does not overwrite the list.
     let searchSeq = 0;
@@ -35,10 +35,30 @@
         choose({ name: coordName(coords.lat, coords.lon), ...coords, named: false });
         return;
       }
+      const plus = parsePlusCode(name);
+      if (plus && 'lat' in plus) { // a full Plus Code
+        choose({ name: coordName(plus.lat, plus.lon), ...plus, named: false });
+        return;
+      }
+      if (plus && !plus.place) { // a short Plus Code alone cannot be placed
+        ++searchSeq;
+        showMessage(t('plusCodeNeedsPlace'));
+        return;
+      }
       const seq = ++searchSeq;
       searchingName = name;
       showMessage(t('searching'));
       try {
+        if (plus) {
+          // A short Plus Code: it is opened near the first place found for its place name.
+          // The place found is not offered as a name, since the point can be far from it.
+          const found = await searchPlaces(plus.place);
+          if (seq !== searchSeq) return;
+          const point = found.length ? plusCodePlace(plus.code, found[0]) : null;
+          if (!point) { showMessage(t('plusCodePlaceNotFound')); return; }
+          choose({ name: coordName(point.lat, point.lon), ...point, named: false });
+          return;
+        }
         const results = await searchPlaces(name);
         if (seq !== searchSeq) return;
         if (!results.length) { showMessage(t('notFound')); return; }

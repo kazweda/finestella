@@ -125,6 +125,52 @@ test('不正な値は地点として扱わず、ズームと地名は範囲に�
   assert.equal(P.parsePlaceUrl('?lat=35&lon=138&name=%20%20', '').name, null);
 });
 
+// 期待値は公式ライブラリ(open-location-code)の decode / recoverNearest で求めた値。
+const near = (actual, lat, lon, message) => {
+  assert.ok(actual && Math.abs(actual.lat - lat) < 1e-9 && Math.abs(actual.lon - lon) < 1e-9,
+    `${message}: ${JSON.stringify(actual)}`);
+};
+
+test('検索欄の長い Plus Code は、そのまま位置にする', () => {
+  for (const text of ['8Q5JFXFX+W3', ' 8q5jfxfx+w3 ', '８Ｑ５ＪＦＸＦＸ＋Ｗ３', '8Q5JFXFX+W3 高知県']) {
+    near(P.parsePlusCode(text), 33.4748125, 132.9976875, text);
+  }
+  near(P.parsePlusCode('8Q5JFXFX+'), 33.47375, 132.99875, '8 digits');
+  near(P.parsePlusCode('8Q5JFXFX+W3X'), 33.4748625, 132.997734375, '11 digits');
+  near(P.parsePlusCode('73F6RGCJ+7Q'), 19.8206875, -155.4680625, 'Mauna Kea');
+});
+
+test('短い Plus Code は、地名を探してから、その近くの位置に戻す', () => {
+  assert.deepEqual(P.parsePlusCode('FXFX+W3 津野町、高知県'), { code: 'FXFX+W3', place: '津野町 高知県' });
+  assert.deepEqual(P.parsePlusCode('FXFX+W3, Tsuno, Kochi, Japan'), { code: 'FXFX+W3', place: 'Tsuno Kochi Japan' });
+  assert.deepEqual(P.parsePlusCode('5JFXFX+W3'), { code: '5JFXFX+W3', place: '' });
+  // 津野町の役場あたりを基準にすると、経度を1度ずらして天狗高原に戻る。
+  near(P.plusCodePlace('FXFX+W3', { lat: 33.44, lon: 133.08 }), 33.4748125, 132.9976875, 'Tsuno');
+  near(P.plusCodePlace('5JFXFX+W3', { lat: 33.44, lon: 133.08 }), 33.4748125, 132.9976875, '6 digits');
+  // 経度180度をまたぐ。
+  near(P.plusCodePlace('2222+22', { lat: 10, lon: 179.9 }), 10.0000625, -179.9999375, '180°');
+});
+
+test('Plus Code でないものは Plus Code として扱わない', () => {
+  for (const text of ['野辺山', 'Mauna Kea', '35.6812, 139.7671', 'FXFX+W', 'FXF+W3', '8Q5J0000+', 'X2222222+22', 'FXFX+W3津野町', '1234+56']) {
+    assert.equal(P.parsePlusCode(text), null, text);
+  }
+});
+
+test('URL の pluscode を読み、lat と lon があればそちらを使う', () => {
+  for (const search of ['?pluscode=8Q5JFXFX%2BW3', '?pluscode=8Q5JFXFX+W3', '?pluscode=8q5jfxfx%2Bw3&z=10']) {
+    const p = P.parsePlaceUrl(search, '');
+    assert.equal(p.lat, 33.4748125, search);
+    assert.equal(p.lon, 132.9976875, search);
+  }
+  assert.equal(P.parsePlaceUrl('?pluscode=8Q5JFXFX%2BW3&z=10&name=%E5%A4%A9%E7%8B%97%E9%AB%98%E5%8E%9F', '').name, '天狗高原');
+  assert.deepEqual(P.parsePlaceUrl('?lat=35&lon=138&pluscode=8Q5JFXFX%2BW3', ''), { lat: 35, lon: 138, name: null, zoom: null });
+  // 短いコードは URL では読まない(開くたびに地名を探すことになるため)。
+  for (const search of ['?pluscode=FXFX%2BW3', '?pluscode=', '?pluscode=8Q5J0000%2B']) {
+    assert.equal(P.parsePlaceUrl(search, ''), null, search);
+  }
+});
+
 test('地点を URL のパラメータにし、読み戻すと同じになる', () => {
   const q = P.placeQuery({ lat: 33.9457, lon: 132.85, name: '高縄山' }, 10);
   assert.equal(q, '?lat=33.946&lon=132.850&name=%E9%AB%98%E7%B8%84%E5%B1%B1&z=10');
