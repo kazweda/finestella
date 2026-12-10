@@ -8,6 +8,10 @@ This English changelog starts at 0.7.0, the first version with an English interf
 
 ## [Unreleased]
 
+### Changed
+
+- The map now zooms from level 5 to 12. One more level of zoom makes roads and peak names readable, so a spot in the mountains is easier to choose. Zooming out stops at 5, which shows most of Japan; further out, the clouds would be only a dot and the map would show no city names.
+
 ## [0.15.0] - 2026-12-10
 
 ### Added

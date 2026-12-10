@@ -142,8 +142,12 @@
   // ?lat=35.953&lon=138.473&name=野辺山&z=8 の形式。name と z は省略できる。
   // 以前の #35.953,138.473 の形式も読めるようにする(ブックマーク済みの URL のため)。
   // ?pluscode=8Q5JFXFX%2BW3 も読む(#158)。開いたあとは lat と lon の形に書き換わる。
-  const ZOOM_MIN = 2;
-  const ZOOM_MAX = 11;
+  // The zoom range of the map, also used for the URL and the saved home (#162).
+  // 5 shows most of Japan, and the English map shows city names from 5; below it, the clouds
+  // (about ±200 km) are only a dot and the map has no names, which looks broken.
+  // 12 makes a tap land within about 30 m; the forecast itself is fetched for about 1 km (#68).
+  const ZOOM_MIN = 5;
+  const ZOOM_MAX = 12;
   const NAME_MAX = 100;
   const NUMBER = /^-?\d+(?:\.\d+)?$/;
 
@@ -333,7 +337,7 @@
 
   root.Places = {
     rankGsiResults, splitWords, rankGsiByWords, prefFromCode, parsePlaceUrl, placeQuery, formatCoords, parseCoords, googleMapsUrl,
-    parsePlusCode, plusCodePlace,
+    parsePlusCode, plusCodePlace, ZOOM_MIN, ZOOM_MAX,
     roundLocation, parseHome, serializeHome, isSamePlace,
   };
 })(globalThis);

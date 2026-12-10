@@ -24,7 +24,7 @@ It is still at an early stage (0.x). The interface is available in English and J
 
 ### Choosing a place
 
-- Tap the map or search by name (the map zooms in to level 11, wide enough to see a whole city). Enter "latitude, longitude" (e.g. `35.6812, 139.7671`) in the search box to open that point. A Plus Code copied from Google Maps (e.g. `73F6RGCJ+7Q`, `RGCJ+7Q Mauna Kea, Hawaii`) also works: a short code is opened near the place named after it
+- Tap the map or search by name (the map zooms from level 5, wide enough for most of Japan, to level 12, close enough to read roads and peaks). Enter "latitude, longitude" (e.g. `35.6812, 139.7671`) in the search box to open that point. A Plus Code copied from Google Maps (e.g. `73F6RGCJ+7Q`, `RGCJ+7Q Mauna Kea, Hawaii`) also works: a short code is opened near the place named after it
 - The location button on the map ("Show clouds at my location") shows the forecast for where you are. Your location is read only when you press the button, and is rounded to about 1 km
 - Save a place as your home to open it next time (a place in the URL takes priority)
 - The place, its name and the zoom level are kept in the URL, so a bookmark or a shared link opens the same view (e.g. `?lat=19.821&lon=-155.468&name=Mauna+Kea&z=10`; see [Opening from a URL](#opening-from-a-url) for the values)
@@ -39,7 +39,7 @@ When you choose a place, the URL in the address bar is updated, so you can usual
 | `lat` `lon` | Latitude and longitude, used as a pair | Decimal numbers: latitude −85 to 85, longitude −180 to 180 (e.g. `lat=19.821&lon=-155.468`) |
 | `pluscode` | The place as a Plus Code. `lat` and `lon` take priority | Full codes only (e.g. `pluscode=73F6RGCJ%2B7Q`; write `+` as `%2B`) |
 | `name` | Place name shown in the heading (optional) | Up to 100 characters |
-| `z` | Map zoom (optional) | Whole number from 2 to 11 (values outside are set to the nearest end) |
+| `z` | Map zoom (optional) | Whole number from 5 to 12 (values outside are set to the nearest end) |
 | `lang` | Language of the page (optional) | `en` or `ja` |
 
 Example: `https://finestella.com/?lat=19.821&lon=-155.468&name=Mauna+Kea&z=10&lang=en`

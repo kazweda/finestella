@@ -13,7 +13,7 @@
   } = window.Forecast;
   const {
     rankGsiResults, splitWords, rankGsiByWords, parsePlaceUrl, placeQuery, formatCoords, googleMapsUrl, roundLocation,
-    parseHome, serializeHome, isSamePlace,
+    parseHome, serializeHome, isSamePlace, ZOOM_MIN, ZOOM_MAX,
   } = window.Places;
 
   // --- Startup flow (#88, #119) ---
@@ -28,7 +28,6 @@
   const { t, coordName } = i18n;
 
   const FORECAST_DAYS = 3;
-  const MAX_ZOOM = 11; // wide enough to see a whole city
   // named: whether the place has a name. Points chosen by tapping the map have only coordinates,
   // and their name is not put in the URL.
   const DEFAULT_PLACE = { name: t('defaultPlace'), lat: 35.953, lon: 138.473, named: true };
@@ -248,14 +247,14 @@
   // The map, its base map and legend, and choosing a place by clicking on it.
   // It starts at Nobeyama; openInitialPlace() then moves it to the first place.
   function setupMap() {
-    const map = L.map('map', { worldCopyJump: false, maxZoom: MAX_ZOOM }).setView([DEFAULT_PLACE.lat, DEFAULT_PLACE.lon], DEFAULT_ZOOM);
+    const map = L.map('map', { worldCopyJump: false, minZoom: ZOOM_MIN, maxZoom: ZOOM_MAX }).setView([DEFAULT_PLACE.lat, DEFAULT_PLACE.lon], DEFAULT_ZOOM);
 
     // The base map (basemap.js): OpenFreeMap (English names) in English, GSI Tiles in Japanese (#51).
     // If OpenFreeMap cannot be used, fall back to GSI Tiles.
     const kind = (MAP_PARAM || LANG === 'en') ? 'ofm' : 'gsi';
     let baseLayer = null;
     const addBaseLayer = async (k) => {
-      baseLayer = await window.Basemap.addBaseLayer(map, { kind: k, lang: LANG, t, maxZoom: MAX_ZOOM, creditEl: $('credit-map') });
+      baseLayer = await window.Basemap.addBaseLayer(map, { kind: k, lang: LANG, t, minZoom: ZOOM_MIN, maxZoom: ZOOM_MAX, creditEl: $('credit-map') });
     };
     addBaseLayer(kind).catch((err) => {
       console.error(err);

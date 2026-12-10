@@ -118,8 +118,9 @@ test('不正な値は地点として扱わず、ズームと地名は範囲に�
     assert.equal(P.parsePlaceUrl(search, ''), null, search);
   }
   assert.equal(P.parsePlaceUrl('', ''), null);
-  assert.equal(P.parsePlaceUrl('?lat=35&lon=138&z=20', '').zoom, 11);
-  assert.equal(P.parsePlaceUrl('?lat=35&lon=138&z=0', '').zoom, 2);
+  assert.equal(P.parsePlaceUrl('?lat=35&lon=138&z=20', '').zoom, 12);
+  assert.equal(P.parsePlaceUrl('?lat=35&lon=138&z=0', '').zoom, 5);
+  assert.equal(P.parsePlaceUrl('?lat=35&lon=138&z=2', '').zoom, 5); // the old minimum
   assert.equal(P.parsePlaceUrl('?lat=35&lon=138&z=8.5', '').zoom, null);
   assert.equal(P.parsePlaceUrl(`?lat=35&lon=138&name=${'あ'.repeat(150)}`, '').name.length, 100);
   assert.equal(P.parsePlaceUrl('?lat=35&lon=138&name=%20%20', '').name, null);
@@ -201,7 +202,8 @@ test('保存した初期位置を読み、壊れた値や範囲外の値は無�
   for (const bad of [null, '', '{', '[]', '"x"', '{"lat":"35","lon":138}', '{"lat":90,"lon":138}', '{"lat":35}']) {
     assert.equal(P.parseHome(bad), null, String(bad));
   }
-  assert.equal(P.parseHome('{"lat":35,"lon":138,"zoom":30}').zoom, 11);
+  assert.equal(P.parseHome('{"lat":35,"lon":138,"zoom":30}').zoom, 12);
+  assert.equal(P.parseHome('{"lat":35,"lon":138,"zoom":2}').zoom, 5); // saved before #162
   assert.equal(P.parseHome('{"lat":35,"lon":138,"zoom":"8"}').zoom, null);
 });
 
