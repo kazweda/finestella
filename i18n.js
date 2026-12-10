@@ -36,6 +36,9 @@
       creditSearchHtml: `地名検索:${link('https://maps.gsi.go.jp/', '国土地理院')}。海外の地名は Location data based on ${link('https://www.geonames.org/', 'GeoNames')}(${CC_BY})`,
       creditMapGsiHtml: `背景地図:${link('https://maps.gsi.go.jp/development/ichiran.html', '地理院タイル')}(淡色地図)の色を反転するなど加工して作成。日本周辺以外の海岸線:Shoreline data is derived from: United States. National Imagery and Mapping Agency.`,
       creditMapOfmHtml: `背景地図:${OFM_CREDIT}`,
+      // The features in the README, in the language of the page (#161).
+      help: '使い方',
+      helpUrl: 'https://github.com/kazweda/finestella/blob/main/README.ja.md#できること',
       changelog: '更新履歴',
       changelogUrl: 'https://github.com/kazweda/finestella/blob/main/CHANGELOG.ja.md',
       // One Google Form in both languages takes bug reports and requests from people without a GitHub account (#146).
@@ -127,6 +130,8 @@
       creditSearchHtml: `Place search: Location data based on ${link('https://www.geonames.org/', 'GeoNames')} (${CC_BY}). Japanese place names: ${link('https://maps.gsi.go.jp/', 'GSI Japan')} and © ${link('https://www.openstreetmap.org/copyright', 'OpenStreetMap')} contributors.`,
       creditMapGsiHtml: `Base map: modified from ${link('https://maps.gsi.go.jp/development/ichiran.html', 'GSI Tiles')} (pale map, colors inverted). Shorelines outside Japan: Shoreline data is derived from: United States. National Imagery and Mapping Agency.`,
       creditMapOfmHtml: `Base map: ${OFM_CREDIT}`,
+      help: 'How to use',
+      helpUrl: 'https://github.com/kazweda/finestella/blob/main/README.md#features',
       changelog: 'Changelog',
       changelogUrl: 'https://github.com/kazweda/finestella/blob/main/CHANGELOG.md',
       feedback: 'Feedback',
