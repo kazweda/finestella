@@ -126,7 +126,7 @@
 
   // 背景地図のレイヤーを作って map に載せ、パネル下部の出典(creditEl)を合わせる。載せたレイヤーを返す。
   // kind: 'ofm'(OpenFreeMap)か 'gsi'(地理院タイル)。一本化のときは、ここだけを変える。
-  async function addBaseLayer(map, { kind, lang, t, maxZoom, creditEl, doc = root.document }) {
+  async function addBaseLayer(map, { kind, lang, t, minZoom, maxZoom, creditEl, doc = root.document }) {
     const L = root.L;
     creditEl.innerHTML = t(kind === 'ofm' ? 'creditMapOfmHtml' : 'creditMapGsiHtml');
     if (kind === 'ofm') {
@@ -145,7 +145,7 @@
       }
     }
     return L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png', {
-      minZoom: 2, maxZoom, className: 'base-tiles', opacity: gsiOpacity(map.getZoom()),
+      minZoom, maxZoom, className: 'base-tiles', opacity: gsiOpacity(map.getZoom()),
       // 色を反転して表示しているため、加工したことを併記する(国土地理院コンテンツ利用規約)。
       attribution: t('gsiAttributionHtml'),
     }).addTo(map);
