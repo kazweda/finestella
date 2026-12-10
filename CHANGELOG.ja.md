@@ -6,6 +6,13 @@ FineStella(旧名 Sky Window)の利用者に関わる変更を記録します。
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-10
+
+### 追加
+
+- 検索欄で、Google マップでコピーした Plus Code を開けるようにしました。山の中など住所のない場所は、Google マップで共有すると「FXFX+W3 津野町、高知県」のような形になります。長い形のコード(8Q5JFXFX+W3)はそのまま開き、短いコードはあとに続く地名を探して、その近くの地点として開きます。
+- URL の `pluscode` で、地点を長い形の Plus Code で指定できるようにしました(例:`?pluscode=8Q5JFXFX%2BW3`)。
+
 ## [0.14.0] - 2026-12-02
 
 ### 変更
@@ -189,7 +196,8 @@ FineStella(旧名 Sky Window)の利用者に関わる変更を記録します。
 - Buy Me a Coffee へのリンクを置きました。
 - 画面の下部に、版の番号と更新履歴へのリンクを表示しました。
 
-[Unreleased]: https://github.com/kazweda/finestella/compare/v0.14.0...HEAD
+[Unreleased]: https://github.com/kazweda/finestella/compare/v0.15.0...HEAD
+[0.15.0]: https://github.com/kazweda/finestella/releases/tag/v0.15.0
 [0.14.0]: https://github.com/kazweda/finestella/releases/tag/v0.14.0
 [0.13.0]: https://github.com/kazweda/finestella/releases/tag/v0.13.0
 [0.12.0]: https://github.com/kazweda/finestella/releases/tag/v0.12.0

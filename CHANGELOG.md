@@ -8,6 +8,13 @@ This English changelog starts at 0.7.0, the first version with an English interf
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-10
+
+### Added
+
+- The search box opens Plus Codes copied from Google Maps. Places without an address, such as on a mountain, are shared from Google Maps as a code like “RGCJ+7Q Mauna Kea, Hawaii”. A full code (73F6RGCJ+7Q) opens as it is; a short code is opened near the place named after it.
+- `pluscode` in the URL opens a place given as a full Plus Code (e.g. `?pluscode=73F6RGCJ%2B7Q`).
+
 ## [0.14.0] - 2026-12-02
 
 ### Changed
@@ -90,7 +97,8 @@ This English changelog starts at 0.7.0, the first version with an English interf
 - When the app added to your home screen is opened after being unused for a while (5 minutes or more), it now reloads automatically if a new version is available. Previously, improvements and fixes might not arrive until you fully closed and reopened the app. The location you were viewing stays open.
 - The deployment ID (e.g. `(82d4eef)`) is now shown next to the version number at the bottom of the page, so you can tell which version is running.
 
-[Unreleased]: https://github.com/kazweda/finestella/compare/v0.14.0...HEAD
+[Unreleased]: https://github.com/kazweda/finestella/compare/v0.15.0...HEAD
+[0.15.0]: https://github.com/kazweda/finestella/releases/tag/v0.15.0
 [0.14.0]: https://github.com/kazweda/finestella/releases/tag/v0.14.0
 [0.13.0]: https://github.com/kazweda/finestella/releases/tag/v0.13.0
 [0.12.0]: https://github.com/kazweda/finestella/releases/tag/v0.12.0
