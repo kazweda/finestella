@@ -6,6 +6,8 @@ FineStella(旧名 Sky Window)の利用者に関わる変更を記録します。
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-10
+
 ### 追加
 
 - 画面下の更新履歴の前に「使い方」のリンクを足しました。検索欄に緯度・経度や Plus Code を入れる方法、URL で地点を指定する方法など、画面を見ただけではわかりにくい機能の説明(README)を開きます。
@@ -204,7 +206,8 @@ FineStella(旧名 Sky Window)の利用者に関わる変更を記録します。
 - Buy Me a Coffee へのリンクを置きました。
 - 画面の下部に、版の番号と更新履歴へのリンクを表示しました。
 
-[Unreleased]: https://github.com/kazweda/finestella/compare/v0.15.0...HEAD
+[Unreleased]: https://github.com/kazweda/finestella/compare/v0.16.0...HEAD
+[0.16.0]: https://github.com/kazweda/finestella/releases/tag/v0.16.0
 [0.15.0]: https://github.com/kazweda/finestella/releases/tag/v0.15.0
 [0.14.0]: https://github.com/kazweda/finestella/releases/tag/v0.14.0
 [0.13.0]: https://github.com/kazweda/finestella/releases/tag/v0.13.0

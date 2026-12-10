@@ -8,6 +8,8 @@ This English changelog starts at 0.7.0, the first version with an English interf
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-10
+
 ### Added
 
 - A "How to use" link at the bottom of the page, before the changelog. It opens the description of the features in the README, including some that are hard to find from the screen, such as entering coordinates or a Plus Code in the search box and opening a place from a URL.
@@ -105,7 +107,8 @@ This English changelog starts at 0.7.0, the first version with an English interf
 - When the app added to your home screen is opened after being unused for a while (5 minutes or more), it now reloads automatically if a new version is available. Previously, improvements and fixes might not arrive until you fully closed and reopened the app. The location you were viewing stays open.
 - The deployment ID (e.g. `(82d4eef)`) is now shown next to the version number at the bottom of the page, so you can tell which version is running.
 
-[Unreleased]: https://github.com/kazweda/finestella/compare/v0.15.0...HEAD
+[Unreleased]: https://github.com/kazweda/finestella/compare/v0.16.0...HEAD
+[0.16.0]: https://github.com/kazweda/finestella/releases/tag/v0.16.0
 [0.15.0]: https://github.com/kazweda/finestella/releases/tag/v0.15.0
 [0.14.0]: https://github.com/kazweda/finestella/releases/tag/v0.14.0
 [0.13.0]: https://github.com/kazweda/finestella/releases/tag/v0.13.0
