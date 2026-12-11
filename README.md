@@ -58,7 +58,7 @@ If `lat` and `lon` (or `pluscode`) are not valid, the place in the URL is ignore
 
 - Only forecasts are shown. There are no live satellite images.
 - Forecasts are hourly, and the surrounding cloud cover is interpolated from a grid about 0.4 degrees apart. The shape and motion of the clouds are only a guide.
-- Only clouds are forecast, not haze (transparency) or twinkling (seeing). Even at 0% cloud cover, a humid night can make the sky hazy and faint objects hard to see ([#154](https://github.com/kazweda/finestella/issues/154)).
+- Only clouds are forecast, not haze (transparency) or twinkling (seeing). Even at 0% cloud cover, a humid night can make the sky hazy and faint objects hard to see ([#154](https://github.com/kazweda/finestella/issues/154)). For planetary imaging and other uses where seeing matters, use it alongside a service that forecasts seeing.
 - The direction of the clouds is an estimate from the wind at the layer with the most cloud over the destination.
 - The Japanese base map (GSI Tiles) is shown only up to zoom 8 outside Japan (cloud data is still available). The English base map (OpenFreeMap) covers the whole world.
 - Choosing a place fetches forecasts for up to 50 points (the destination and 49 around it), so the app uses a fairly large number of API calls.
