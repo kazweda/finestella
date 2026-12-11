@@ -4,14 +4,16 @@ FineStella の配信と、版の番号の付け方をまとめます。
 
 ## 配信のしくみ
 
-`main` にマージすると、GitHub Actions([.github/workflows/pages.yml](../.github/workflows/pages.yml))が次の順に動き、数分で https://finestella.com/ に反映されます。
+`site/` か pages.yml を変えて `main` にマージすると、GitHub Actions([.github/workflows/pages.yml](../.github/workflows/pages.yml))が次の順に動き、数分で https://finestella.com/ に反映されます。
 
 1. テストを実行する。失敗したら配信しない
 2. 配信するファイルをそろえる。配信するのは `site/` の中のファイル(`index.html`、JS と CSS、`favicon.ico`、`manifest.webmanifest`、`robots.txt`、`assets/`)で、`site/` をまるごとコピーする。ファイルを増やすときは `site/` に置けばよい
 3. `index.html` の `?v=__BUILD__` を、コミットの ID(例:`?v=f2962e5`)に置き換える
 4. GitHub Pages に配信する
 
-**版の番号を上げなくても、マージするたびに配信されます。** 版の番号は、機能がまとまったときに、下の「リリースの手順」で上げます。
+**版の番号を上げなくても、`site/` を変えたマージのたびに配信されます。** 版の番号は、機能がまとまったときに、下の「リリースの手順」で上げます。
+
+README や `docs/`、テストなど、`site/` の外だけを変えたマージでは配信しません(#173)。配信のたびに版の ID が変わり、開いているページが読み込み直すため(#59)、アプリが変わらないときは配信しないようにしています。手で配信するときは、Actions の pages を `workflow_dispatch` で動かします(`gh workflow run pages.yml`)。
 
 ### キャッシュ対策のしくみ
 

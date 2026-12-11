@@ -98,7 +98,7 @@ Run the tests with:
 node --test
 ```
 
-GitHub Actions runs the same tests on pull requests. After a merge to `main`, the tests run again and the site is then deployed to GitHub Pages within a few minutes. `.node-version` keeps the Node version the same locally and in CI.
+GitHub Actions runs the same tests on pull requests. After a merge to `main` that changes `site/`, the tests run again and the site is then deployed to GitHub Pages within a few minutes. `.node-version` keeps the Node version the same locally and in CI.
 
 - Changes are recorded in [CHANGELOG.md](CHANGELOG.md). The footer of the site shows the version number and a link to the changelog.
 - The release steps are in [docs/RELEASE.md](docs/RELEASE.md) (in Japanese).
