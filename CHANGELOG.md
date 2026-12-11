@@ -8,6 +8,8 @@ This English changelog starts at 0.7.0, the first version with an English interf
 
 ## [Unreleased]
 
+## [0.16.1] - 2026-12-11
+
 ### Changed
 
 - When a place name typed in hiragana finds no matching place, the search now suggests typing it in kanji. Place names in hiragana often do not find the kanji names of places.
@@ -111,7 +113,8 @@ This English changelog starts at 0.7.0, the first version with an English interf
 - When the app added to your home screen is opened after being unused for a while (5 minutes or more), it now reloads automatically if a new version is available. Previously, improvements and fixes might not arrive until you fully closed and reopened the app. The location you were viewing stays open.
 - The deployment ID (e.g. `(82d4eef)`) is now shown next to the version number at the bottom of the page, so you can tell which version is running.
 
-[Unreleased]: https://github.com/kazweda/finestella/compare/v0.16.0...HEAD
+[Unreleased]: https://github.com/kazweda/finestella/compare/v0.16.1...HEAD
+[0.16.1]: https://github.com/kazweda/finestella/releases/tag/v0.16.1
 [0.16.0]: https://github.com/kazweda/finestella/releases/tag/v0.16.0
 [0.15.0]: https://github.com/kazweda/finestella/releases/tag/v0.15.0
 [0.14.0]: https://github.com/kazweda/finestella/releases/tag/v0.14.0

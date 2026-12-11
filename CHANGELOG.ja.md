@@ -6,6 +6,8 @@ FineStella(旧名 Sky Window)の利用者に関わる変更を記録します。
 
 ## [Unreleased]
 
+## [0.16.1] - 2026-12-11
+
 ### 変更
 
 - 地名をひらがなで入れて目当ての地名が見つからなかったときに、「漢字で入力すると見つかりやすくなります」と添えるようにしました。ひらがなのままでは、漢字の地名を見つけられないことが多いためです。
@@ -210,7 +212,8 @@ FineStella(旧名 Sky Window)の利用者に関わる変更を記録します。
 - Buy Me a Coffee へのリンクを置きました。
 - 画面の下部に、版の番号と更新履歴へのリンクを表示しました。
 
-[Unreleased]: https://github.com/kazweda/finestella/compare/v0.16.0...HEAD
+[Unreleased]: https://github.com/kazweda/finestella/compare/v0.16.1...HEAD
+[0.16.1]: https://github.com/kazweda/finestella/releases/tag/v0.16.1
 [0.16.0]: https://github.com/kazweda/finestella/releases/tag/v0.16.0
 [0.15.0]: https://github.com/kazweda/finestella/releases/tag/v0.15.0
 [0.14.0]: https://github.com/kazweda/finestella/releases/tag/v0.14.0
