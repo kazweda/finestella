@@ -97,6 +97,13 @@
   // use it ("マウナ・ケア山", "ラ・パルマ") and match only from the start of the name, so "マウナケア" finds nothing.
   const KATAKANA_ONLY = /^[\p{Script=Katakana}ー・\s]+$/u;
   const isKatakana = (name) => KATAKANA_ONLY.test(name) && /\p{Script=Katakana}/u.test(name);
+
+  // Hiragana input often means the name was searched before it was converted to kanji. GSI finds places
+  // by their reading, but returns kanji names without it, so the app cannot match them to the input (#157).
+  // When nothing matches the input, the search box suggests typing the name in kanji instead.
+  const HIRAGANA_ONLY = /^[\p{Script=Hiragana}ー\s]+$/u;
+  const needsKanjiHint = (name, results) => HIRAGANA_ONLY.test(name.trim()) && !results.some((r) => r.strong);
+
   // "マウナ ケア" → "マウナ・ケア" (like withComma() for "Moab Utah"). null without a space.
   const withNakaguro = (name) => (/\s/.test(name.trim()) ? name.trim().split(/\s+/).join('・') : null);
   // The name without middle dots and spaces, to compare "マウナケア" with "マウナ・ケア山".
@@ -223,5 +230,5 @@
     return { searchPlaces };
   }
 
-  root.Search = { create, withComma, nominatimResults, openMeteoResults, mergeLocalized };
+  root.Search = { create, withComma, nominatimResults, openMeteoResults, mergeLocalized, needsKanjiHint };
 })(globalThis);

@@ -8,6 +8,10 @@ This English changelog starts at 0.7.0, the first version with an English interf
 
 ## [Unreleased]
 
+### Changed
+
+- When a place name typed in hiragana finds no matching place, the search now suggests typing it in kanji. Place names in hiragana often do not find the kanji names of places.
+
 ## [0.16.0] - 2026-12-10
 
 ### Added
