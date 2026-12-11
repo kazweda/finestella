@@ -84,7 +84,11 @@ Earning money from the app through ads or charges would require a paid Open-Mete
 
 ## Development
 
-No build is needed: open `index.html` in a browser.
+No build is needed. The files that are served are in `site/`. To try them locally, serve the folder and open http://127.0.0.1:8000/ (the forecast relay accepts requests from `localhost` and `127.0.0.1`):
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 -d site
+```
 
 Run the tests with:
 

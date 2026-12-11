@@ -1,9 +1,9 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-require('../places.js');
-require('../i18n.js');
-require('../search.js');
-require('../api.js');
+require('../site/places.js');
+require('../site/i18n.js');
+require('../site/search.js');
+require('../site/api.js');
 const { Search, Places, I18n, Api } = globalThis;
 
 // 国土地理院・Open-Meteo・Nominatim の代わり。呼ばれた先と URL・打ち切りの時間を記録する。

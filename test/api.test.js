@@ -1,8 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-require('../forecast.js');
-require('../i18n.js');
-require('../api.js');
+require('../site/forecast.js');
+require('../site/i18n.js');
+require('../site/api.js');
 const { Api, Forecast, I18n } = globalThis;
 
 const { t } = I18n.create('ja');

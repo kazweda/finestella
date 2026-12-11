@@ -1,8 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-require('../forecast.js');
-require('../i18n.js');
-require('../render.js');
+require('../site/forecast.js');
+require('../site/i18n.js');
+require('../site/render.js');
 const { Render, Forecast, I18n } = globalThis;
 
 // 画面に触らない文字作り(#118)。描画そのものは tools/compare で確かめる。

@@ -3,45 +3,37 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-// index.html とマニフェストが参照するファイルが存在し、配信(pages.yml)でコピーされるかを確かめる。
-// 配信では決めたファイルだけをコピーするので、ファイルを足したときにコピーの対象から漏れやすい。
-const root = path.join(__dirname, '..');
-const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
+// index.html とマニフェストが参照するファイルが site/ にあり、配信(pages.yml)で site/ がまるごと配られるかを確かめる。
+const site = path.join(__dirname, '../site');
+const read = (f) => fs.readFileSync(path.join(site, f), 'utf8');
 const html = read('index.html');
 const manifest = JSON.parse(read('manifest.webmanifest'));
-const workflow = read('.github/workflows/pages.yml');
+const workflow = fs.readFileSync(path.join(__dirname, '../.github/workflows/pages.yml'), 'utf8');
 
 const localRefs = [
   ...[...html.matchAll(/(?:src|href)="(?!https?:|\/\/|#)([^"?]+)(?:\?[^"]*)?"/g)].map((m) => m[1]),
   ...manifest.icons.map((i) => i.src),
 ];
 
-// pages.yml の cp の行から、コピーするファイルとディレクトリを取り出す。
-const copied = workflow.split('\n')
-  .filter((line) => /^\s*cp\s/.test(line))
-  .flatMap((line) => line.trim().split(/\s+/).slice(1).filter((w) => !w.startsWith('-') && w !== '_site/'));
-
-test('index.html とマニフェストが参照するファイルがすべて存在する', () => {
+test('index.html とマニフェストが参照するファイルがすべて site/ にある', () => {
   assert.ok(localRefs.length >= 8);
-  for (const ref of localRefs) assert.ok(fs.existsSync(path.join(root, ref)), `${ref} がない`);
+  for (const ref of localRefs) assert.ok(fs.existsSync(path.join(site, ref)), `${ref} がない`);
 });
 
-test('参照するファイルはすべて配信でコピーされる', () => {
-  for (const ref of ['index.html', ...localRefs]) {
-    const ok = copied.some((c) => ref === c || ref.startsWith(`${c.replace(/\/$/, '')}/`));
-    assert.ok(ok, `${ref} が pages.yml でコピーされていない`);
-  }
+// Files are no longer listed one by one in pages.yml (#166), so a new file cannot be left out of the deploy.
+test('配信では site/ をまるごと配る', () => {
+  assert.match(workflow, /^\s*cp -r site _site$/m);
+  assert.match(workflow, /upload-pages-artifact/);
 });
 
 // robots.txt は HTML から参照されないので、上のテストでは漏れに気づけない。
 // ないと GitHub Pages がまれに 503 を返し、Facebook が共有のプレビューを取れなくなる。
-test('robots.txt があり、配信でコピーされる', () => {
-  assert.ok(fs.existsSync(path.join(root, 'robots.txt')));
-  assert.ok(copied.includes('robots.txt'), 'robots.txt が pages.yml でコピーされていない');
+test('robots.txt が site/ にある', () => {
+  assert.ok(fs.existsSync(path.join(site, 'robots.txt')));
 });
 
 test('共有のプレビュー画像は絶対 URL で、公開サイトの配信先を指す', () => {
   const image = (html.match(/<meta property="og:image" content="([^"]+)"/) || [])[1];
   assert.equal(image, 'https://finestella.com/assets/og-image.png');
-  assert.ok(fs.existsSync(path.join(root, 'assets/og-image.png')));
+  assert.ok(fs.existsSync(path.join(site, 'assets/og-image.png')));
 });

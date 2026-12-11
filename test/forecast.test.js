@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-require('../forecast.js');
+require('../site/forecast.js');
 const F = globalThis.Forecast;
 
 test('格子は北西から南東へ並ぶ', () => {

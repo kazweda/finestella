@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-require('../update.js');
-require('../timeline.js');
+require('../site/update.js');
+require('../site/timeline.js');
 const { Update, Timeline } = globalThis;
 
 const page = (id) => `<script src="forecast.js?v=${id}"></script>\n<script src="app.js?v=${id}"></script>`;

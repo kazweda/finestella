@@ -7,7 +7,7 @@ FineStella の配信と、版の番号の付け方をまとめます。
 `main` にマージすると、GitHub Actions([.github/workflows/pages.yml](../.github/workflows/pages.yml))が次の順に動き、数分で https://finestella.com/ に反映されます。
 
 1. テストを実行する。失敗したら配信しない
-2. 配信するファイル(`index.html`、JS と CSS、`favicon.ico`、`manifest.webmanifest`、`assets/`)をそろえる。ファイルを増やしたときは、pages.yml のコピーの対象にも足す(漏れているとテストが失敗する)
+2. 配信するファイルをそろえる。配信するのは `site/` の中のファイル(`index.html`、JS と CSS、`favicon.ico`、`manifest.webmanifest`、`robots.txt`、`assets/`)で、`site/` をまるごとコピーする。ファイルを増やすときは `site/` に置けばよい
 3. `index.html` の `?v=__BUILD__` を、コミットの ID(例:`?v=f2962e5`)に置き換える
 4. GitHub Pages に配信する
 
@@ -20,7 +20,7 @@ GitHub Pages は各ファイルを10分間キャッシュさせます。その�
 - 新しい `index.html` を読んだ人は、新しい ID の URL を参照するので、新しい JS と CSS をそろって読み込む
 - 古い `index.html` が残っている人は、古い ID の URL を参照するので、古い時点のまま一貫して動く(10分以内に新しいものに切り替わる)
 
-ID は配信のたびに自動で変わるので、手で更新する必要はありません。手元で `index.html` を開いたときは `?v=__BUILD__` のまま読み込みますが、動作に影響はありません。
+ID は配信のたびに自動で変わるので、手で更新する必要はありません。手元で開いたときは `?v=__BUILD__` のまま読み込みますが、動作に影響はありません。
 
 ホーム画面に登録したアプリは、裏で一時停止しているだけのことがあり、手前に戻ってもページを読み込み直しません。そのためアプリは、5分以上裏にあってから手前に戻ったときに、サーバーの `index.html` の ID を今動いている版の ID と比べます。違っていれば自動で読み込み直します(`update.js` の `reloadIfUpdated`、#59)。ID は `app.js?v=` の値から読むので、`app.js` の読み込みの書き方を変えるときは、ここも合わせて直してください。GitHub Pages のキャッシュがあるため、配信から最大10分ほどは古い ID が返り、読み込み直しはその後になります。
 
@@ -37,7 +37,7 @@ ID は配信のたびに自動で変わるので、手で更新する必要は�
 | `MINOR`(0.**1**.0 → 0.**2**.0) | 機能の追加、見た目の大きな変更 | 予報を7日間にする |
 | `PATCH`(0.1.**0** → 0.1.**1**) | 不具合の修正、文言の修正 | 表示の崩れを直す |
 
-番号の正本は、英語の更新履歴 [CHANGELOG.md](../CHANGELOG.md) の最新の版です。ほかに書くのは、[index.html](../index.html) のフッターの `FineStella v…` と、日本語の更新履歴 [CHANGELOG.ja.md](../CHANGELOG.ja.md) の最新の版です。食い違うとテストが失敗します。
+番号の正本は、英語の更新履歴 [CHANGELOG.md](../CHANGELOG.md) の最新の版です。ほかに書くのは、[site/index.html](../site/index.html) のフッターの `FineStella v…` と、日本語の更新履歴 [CHANGELOG.ja.md](../CHANGELOG.ja.md) の最新の版です。食い違うとテストが失敗します。
 
 ## 日々の変更
 

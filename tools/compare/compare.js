@@ -264,8 +264,11 @@ async function runScene(conn, origin, scene) {
 // The scene being played, on one line that is overwritten. Only in a terminal, to keep logs clean.
 const progress = (text) => { if (process.stdout.isTTY) process.stdout.write(`\r\x1b[K${text}`); };
 
+// The served files are in site/ since #166. Versions before it have them at the top of the repository.
+const siteDir = (root) => (fs.existsSync(path.join(root, 'site', 'index.html')) ? path.join(root, 'site') : root);
+
 async function runAll(conn, root, list, label) {
-  const server = await serve(root);
+  const server = await serve(siteDir(root));
   const result = new Map();
   try {
     for (const scene of list) {
