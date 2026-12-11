@@ -2,10 +2,10 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-require('../i18n.js');
+require('../site/i18n.js');
 const I = globalThis.I18n;
 
-const root = path.join(__dirname, '..');
+const root = path.join(__dirname, '../site');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 // 画面のスクリプトのうち、t('…') で文言を使うもの。
 const scripts = ['app.js', 'render.js', 'search-box.js'].map((f) => fs.readFileSync(path.join(root, f), 'utf8')).join('\n');

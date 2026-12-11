@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-require('../places.js');
+require('../site/places.js');
 const P = globalThis.Places;
 
 const feature = (title, lon, lat, props = {}) => ({

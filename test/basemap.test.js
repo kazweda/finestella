@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-require('../basemap.js');
+require('../site/basemap.js');
 const B = globalThis.Basemap;
 
 const sourceLayers = (style) => style.layers.map((l) => l['source-layer']).filter(Boolean);

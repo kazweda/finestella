@@ -8,7 +8,7 @@ const path = require('node:path');
 // ?v=__BUILD__ is replaced with the commit ID (pages.yml).
 const root = path.join(__dirname, '..');
 const changelog = fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8');
-const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'site/index.html'), 'utf8');
 const latest = (changelog.match(/^## \[(\d+\.\d+\.\d+)\] - \d{4}-\d{2}-\d{2}$/m) || [])[1];
 
 test('CHANGELOG に [Unreleased] と、日付付きの最新の版がある', () => {

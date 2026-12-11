@@ -1,7 +1,7 @@
 name: pages
 
 # main にマージすると、テストを通してから GitHub Pages に配信する。
-# 配信するときに index.html の ?v=__BUILD__ をコミットの ID に置き換え、
+# 配信するのは site/ の中のファイル。配信するときに index.html の ?v=__BUILD__ をコミットの ID に置き換え、
 # 更新のたびにブラウザが新しい JS と CSS を読み込むようにする(キャッシュ対策)。
 on:
   push:
@@ -36,9 +36,8 @@ jobs:
       - uses: actions/configure-pages@v6
       - name: 配信するファイルをそろえる
         run: |
-          mkdir _site
-          cp index.html style.css forecast.js places.js basemap.js i18n.js api.js search.js search-box.js timeline.js render.js update.js app.js favicon.ico manifest.webmanifest robots.txt _site/
-          cp -r assets _site/
+          # Everything in site/ is served as it is (#166).
+          cp -r site _site
           build="${GITHUB_SHA::7}"
           sed -i "s/?v=__BUILD__/?v=${build}/g" _site/index.html
           # 置き換えが漏れていたら配信しない
@@ -48,7 +47,7 @@ jobs:
           fi
           # Every line that had ?v=__BUILD__ must have the build ID now. Counted from index.html, not a fixed
           # number, so that adding a file does not stop the deploy. With none at all, grep fails.
-          expected="$(grep -c '?v=__BUILD__' index.html)"
+          expected="$(grep -c '?v=__BUILD__' site/index.html)"
           test "$(grep -c "?v=${build}" _site/index.html)" -eq "$expected"
       - uses: actions/upload-pages-artifact@v5
 
