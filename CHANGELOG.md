@@ -8,6 +8,10 @@ This English changelog starts at 0.7.0, the first version with an English interf
 
 ## [Unreleased]
 
+### Fixed
+
+- When the page reloaded itself for a new version, the map could go back to its starting zoom and position. It now opens again showing the same area as before.
+
 ## [0.16.1] - 2026-12-11
 
 ### Changed

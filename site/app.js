@@ -113,6 +113,7 @@
   const locate = setupLocate();
   // Open the first place last, once every part above is ready.
   openInitialPlace();
+  restoreView();
 
   // --- Choosing a place ---
   function updateUrl() {
@@ -339,6 +340,22 @@
     return { tick, refreshIfStale };
   }
 
+  // sessionStorage, or null where the browser does not allow it.
+  function getSessionStorage() {
+    try {
+      return window.sessionStorage;
+    } catch {
+      return null;
+    }
+  }
+
+  // After the automatic reload, show the map as it was before it (#174, update.js).
+  // A reload by hand opens the place at its zoom, as before, since nothing is remembered then.
+  function restoreView() {
+    const view = window.Update.takeView(getSessionStorage(), state.place);
+    if (view) map.setView(view.center, view.zoom);
+  }
+
   // Reload the page when a new build has been deployed (#59, update.js).
   // The place comes back from the URL or the saved home, so reloading loses almost nothing.
   // When the page comes back to the foreground, this also follows the current time (tick)
@@ -359,7 +376,10 @@
       current: currentBuild,
       fetch: (...args) => fetch(...args),
       url: location.pathname,
-      reload: () => location.reload(),
+      reload: () => {
+        window.Update.saveView(getSessionStorage(), state.place, map.getCenter(), map.getZoom());
+        location.reload();
+      },
       logError: console.error,
     });
 

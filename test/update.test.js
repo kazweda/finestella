@@ -42,3 +42,41 @@ test('タイムラインをタップした位置を時刻の番号にする(左�
   assert.equal(Timeline.indexAt(Timeline.LABEL_W + 15, width, n), 1);
   assert.equal(Timeline.indexAt(width + 50, width, n), n - 1);
 });
+
+// #174: the view of the map across the automatic reload.
+const memoryStorage = () => {
+  const data = new Map();
+  return {
+    getItem: (k) => (data.has(k) ? data.get(k) : null),
+    setItem: (k, v) => data.set(k, String(v)),
+    removeItem: (k) => data.delete(k),
+    size: () => data.size,
+  };
+};
+const nobeyama = { lat: 35.95, lon: 138.47 };
+
+test('読み込み直す前の地図の中心とズームを、同じ地点を開いたときに1回だけ戻す', () => {
+  const storage = memoryStorage();
+  Update.saveView(storage, nobeyama, { lat: 36.1, lng: 138.2 }, 12);
+  assert.deepEqual(Update.takeView(storage, { ...nobeyama }), { center: [36.1, 138.2], zoom: 12 });
+  assert.equal(Update.takeView(storage, nobeyama), null, '2回目は使わない(手での再読み込みは今までどおり)');
+});
+
+test('別の地点を開いたときは戻さず、覚えた値は消す', () => {
+  const storage = memoryStorage();
+  Update.saveView(storage, nobeyama, { lat: 36.1, lng: 138.2 }, 12);
+  assert.equal(Update.takeView(storage, { lat: 33.946, lon: 132.85 }), null);
+  assert.equal(storage.size(), 0);
+});
+
+test('覚えた値が壊れているとき、ストレージが使えないときは戻さない', () => {
+  const storage = memoryStorage();
+  storage.setItem('finestella:view', '{broken');
+  assert.equal(Update.takeView(storage, nobeyama), null);
+  storage.setItem('finestella:view', JSON.stringify({ lat: 35.95, lon: 138.47, center: [36.1], zoom: 12 }));
+  assert.equal(Update.takeView(storage, nobeyama), null);
+  assert.equal(Update.takeView(null, nobeyama), null);
+  Update.saveView(null, nobeyama, { lat: 36.1, lng: 138.2 }, 12); // does not throw
+  const full = { ...memoryStorage(), setItem: () => { throw new Error('QuotaExceededError'); } };
+  Update.saveView(full, nobeyama, { lat: 36.1, lng: 138.2 }, 12); // does not throw
+});
