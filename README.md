@@ -6,6 +6,8 @@ FineStella is a cloud forecast web app for stargazing. Choose a destination and 
 
 **Open the app:** https://finestella.com/
 
+![FineStella: cloud cover drawn over the map around the destination, with the cloud forecast for the next 3 days and the best observing windows in the side panel](docs/images/screenshot.jpg)
+
 It is still at an early stage (0.x). The interface is available in English and Japanese.
 
 ## Features

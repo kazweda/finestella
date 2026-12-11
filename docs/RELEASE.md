@@ -68,7 +68,7 @@ PR を作るときは、利用者に関わる変更を、日本語の [CHANGELOG
      [Unreleased]: https://github.com/kazweda/finestella/compare/v0.x.y...HEAD
      [0.x.y]: https://github.com/kazweda/finestella/releases/tag/v0.x.y
      ```
-3. **フッターの番号を変える**:`index.html` の `FineStella v旧番号` を `FineStella v0.x.y` にする
+3. **フッターの番号を変える**:`site/index.html` の `FineStella v旧番号` を `FineStella v0.x.y` にする
 4. **テストを実行する**
    ```sh
    node --test
@@ -85,6 +85,8 @@ PR を作るときは、利用者に関わる変更を、日本語の [CHANGELOG
    gh release create v0.x.y --title v0.x.y --notes-file <該当する版の内容を書いたファイル>
    ```
 8. **公開サイトで確かめる**:配信が終わったら https://finestella.com/ を開き、フッターに新しい番号が出ていること、地図・検索・予報が動くことを確かめる
+
+画面の見た目が大きく変わった版では、README の冒頭のスクリーンショット([docs/images/screenshot.jpg](images/screenshot.jpg)。英語の画面で撮り、README.md と README.ja.md で共用)も撮り直す。小さな変更では撮り直さない。
 
 ## 予報の中継(Cloudflare Workers)
 
