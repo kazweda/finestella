@@ -3,9 +3,14 @@ name: pages
 # main にマージすると、テストを通してから GitHub Pages に配信する。
 # 配信するのは site/ の中のファイル。配信するときに index.html の ?v=__BUILD__ をコミットの ID に置き換え、
 # 更新のたびにブラウザが新しい JS と CSS を読み込むようにする(キャッシュ対策)。
+# Deploy only when the site or this workflow changes (#173). Every deploy changes the build ID, and open pages
+# reload when it does (#59), so a change to the README alone would reload them for nothing.
 on:
   push:
     branches: [main]
+    paths:
+      - 'site/**'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:

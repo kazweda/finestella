@@ -98,7 +98,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 -d site
 node --test
 ```
 
-PR では GitHub Actions でも同じテストを実行します。`main` にマージすると、もう一度テストを通してから GitHub Pages に配信し、数分で反映されます。Node のバージョンは `.node-version` で手元と CI をそろえています。
+PR では GitHub Actions でも同じテストを実行します。`site/` を変えて `main` にマージすると、もう一度テストを通してから GitHub Pages に配信し、数分で反映されます。Node のバージョンは `.node-version` で手元と CI をそろえています。
 
 - 変更の記録は [CHANGELOG.ja.md](CHANGELOG.ja.md) にあります。公開サイトのフッターにも、版の番号と更新履歴へのリンクを表示しています。
 - 新しい版を公開する手順は [docs/RELEASE.md](docs/RELEASE.md) にまとめています。
