@@ -8,6 +8,8 @@ This English changelog starts at 0.7.0, the first version with an English interf
 
 ## [Unreleased]
 
+## [0.16.2] - 2026-12-11
+
 ### Fixed
 
 - When the page reloaded itself for a new version, the map could go back to its starting zoom and position. It now opens again showing the same area as before.
@@ -117,7 +119,8 @@ This English changelog starts at 0.7.0, the first version with an English interf
 - When the app added to your home screen is opened after being unused for a while (5 minutes or more), it now reloads automatically if a new version is available. Previously, improvements and fixes might not arrive until you fully closed and reopened the app. The location you were viewing stays open.
 - The deployment ID (e.g. `(82d4eef)`) is now shown next to the version number at the bottom of the page, so you can tell which version is running.
 
-[Unreleased]: https://github.com/kazweda/finestella/compare/v0.16.1...HEAD
+[Unreleased]: https://github.com/kazweda/finestella/compare/v0.16.2...HEAD
+[0.16.2]: https://github.com/kazweda/finestella/releases/tag/v0.16.2
 [0.16.1]: https://github.com/kazweda/finestella/releases/tag/v0.16.1
 [0.16.0]: https://github.com/kazweda/finestella/releases/tag/v0.16.0
 [0.15.0]: https://github.com/kazweda/finestella/releases/tag/v0.15.0

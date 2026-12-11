@@ -6,6 +6,8 @@ FineStella(旧名 Sky Window)の利用者に関わる変更を記録します。
 
 ## [Unreleased]
 
+## [0.16.2] - 2026-12-11
+
 ### 修正
 
 - 新しい版が出て自動で読み込み直したときに、地図のズームと見ていた範囲が初めの状態に戻ることがあったのを直しました。読み込み直す前と同じ範囲で開き直します。
@@ -216,7 +218,8 @@ FineStella(旧名 Sky Window)の利用者に関わる変更を記録します。
 - Buy Me a Coffee へのリンクを置きました。
 - 画面の下部に、版の番号と更新履歴へのリンクを表示しました。
 
-[Unreleased]: https://github.com/kazweda/finestella/compare/v0.16.1...HEAD
+[Unreleased]: https://github.com/kazweda/finestella/compare/v0.16.2...HEAD
+[0.16.2]: https://github.com/kazweda/finestella/releases/tag/v0.16.2
 [0.16.1]: https://github.com/kazweda/finestella/releases/tag/v0.16.1
 [0.16.0]: https://github.com/kazweda/finestella/releases/tag/v0.16.0
 [0.15.0]: https://github.com/kazweda/finestella/releases/tag/v0.15.0
