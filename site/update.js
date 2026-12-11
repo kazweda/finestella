@@ -36,5 +36,39 @@
     }
   }
 
-  root.Update = { CHECK_AFTER_MS, parseBuild, currentBuild, reloadIfUpdated };
+  // The view of the map across the automatic reload (#174). Without a place in the URL, the zoom is not in
+  // the URL either, so the page would open again at the default zoom. Kept in sessionStorage, for that tab only.
+  const VIEW_KEY = 'finestella:view';
+  // The opened place is the same as the remembered one when it is within this (about 1 m).
+  const SAME_PLACE = 1e-5;
+
+  // place: the selected place ({ lat, lon }). center: the center of the map ({ lat, lng }). zoom: the map's zoom.
+  function saveView(storage, place, center, zoom) {
+    if (!storage || !place) return;
+    try {
+      storage.setItem(VIEW_KEY, JSON.stringify({ lat: place.lat, lon: place.lon, center: [center.lat, center.lng], zoom }));
+    } catch {
+      // Without storage the page opens at the place, as before.
+    }
+  }
+
+  // The remembered view, used once: it is removed even when it is not used. Only for the same place, so
+  // a place opened another way (e.g. a URL edited before the reload) is not shown somewhere else.
+  // Returns { center: [lat, lon], zoom }, or null.
+  function takeView(storage, place) {
+    if (!storage) return null;
+    let view;
+    try {
+      view = JSON.parse(storage.getItem(VIEW_KEY));
+      storage.removeItem(VIEW_KEY);
+    } catch {
+      return null;
+    }
+    const numbers = view && [view.lat, view.lon, view.zoom, ...(Array.isArray(view.center) ? view.center : [])];
+    if (!place || !numbers || numbers.length !== 5 || !numbers.every(Number.isFinite)) return null;
+    if (Math.abs(view.lat - place.lat) > SAME_PLACE || Math.abs(view.lon - place.lon) > SAME_PLACE) return null;
+    return { center: view.center, zoom: view.zoom };
+  }
+
+  root.Update = { CHECK_AFTER_MS, parseBuild, currentBuild, reloadIfUpdated, saveView, takeView };
 })(globalThis);
