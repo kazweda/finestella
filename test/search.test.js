@@ -388,3 +388,47 @@ test('語ごとの問い合わせに失敗しても、入力のままで見つ�
   assert.deepEqual(results.map((r) => r.label), ['浅間温泉松本郵便局、長野県']);
   assert.equal(errors.length, 1);
 });
+
+// #157: hiragana input. GSI finds places by their reading but returns kanji names, which do not
+// contain the input, so only facilities with the hiragana in their name (or nothing) are left.
+test('ひらがなの入力で合う地名がなければ、漢字での入力を勧める', async () => {
+  const facility = (title) => gsiFeature(title, 137.97, 36.23, { addressCode: '20202', dataSource: '1' });
+  const gsi = {
+    まつもと: [gsiFeature('松本盆地', 137.95, 36.2, { dataSource: '4' }), facility('まつもと町屋駅')],
+    のべやま: [gsiFeature('野辺山原', 138.47, 35.95, { dataSource: '4' }), facility('特別養護老人ホーム「のべやま」')],
+    あさまやま: [gsiFeature('浅間山', 138.52, 36.4, { dataSource: '4' })],
+    ふじさん: [gsiFeature('富士山', 138.73, 35.36, { dataSource: '4' })],
+  };
+  for (const [input, expectEmpty] of [['まつもと', false], ['のべやま', false], ['あさまやま', true], ['ふじさん', true]]) {
+    for (const lang of ['ja', 'en']) {
+      const fake = fakeFetchJson({ gsi: (q) => gsi[q] || [], openMeteo: [] });
+      const results = await search(lang, fake)(input);
+      assert.equal(results.length === 0, expectEmpty, `${input} (${lang})`);
+      assert.equal(Search.needsKanjiHint(input, results), true, `${input} (${lang})`);
+      assert.deepEqual(fake.calls, ['gsi', 'open-meteo'], `${input} (${lang}): no extra requests`);
+    }
+  }
+});
+
+test('漢字・片仮名・英字の入力や、ひらがなでも合う地名があれば、漢字での入力を勧めない', async () => {
+  const cases = [
+    ['ja', '松本', [gsiFeature('長野県松本市', 137.97, 36.24)], []],
+    ['ja', 'マウナケア', [], [meteo('マウナ・ケア山', 'ハワイ州', 'アメリカ合衆国', 19.82, -155.47)]],
+    ['en', 'Mauna Kea', [], [meteo('Mauna Kea', 'Hawaii', 'United States', 19.82, -155.47)]],
+    ['en', 'Nowhere', [], []],
+    ['ja', 'つくば', [gsiFeature('茨城県つくば市', 140.1, 36.08)], []],
+  ];
+  for (const [lang, input, gsi, openMeteo] of cases) {
+    const fake = fakeFetchJson({ gsi, openMeteo });
+    const results = await search(lang, fake)(input);
+    assert.equal(Search.needsKanjiHint(input, results), false, `${input} (${lang})`);
+  }
+});
+
+test('漢字での入力を勧める文言が日本語と英語にある', () => {
+  for (const lang of ['ja', 'en']) {
+    const { t } = I18n.create(lang);
+    assert.match(t('kanjiHint'), lang === 'ja' ? /漢字/ : /kanji/);
+    assert.match(t('notFoundKana'), lang === 'ja' ? /漢字/ : /kanji/);
+  }
+});

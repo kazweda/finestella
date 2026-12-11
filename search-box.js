@@ -18,11 +18,14 @@
     // request (Nominatim allows one request per second, #82).
     let searchingName = null;
 
-    const showMessage = (text) => {
+    const messageItem = (text) => {
       const li = document.createElement('li');
       li.className = 'empty';
       li.textContent = text;
-      list.replaceChildren(li);
+      return li;
+    };
+    const showMessage = (text) => {
+      list.replaceChildren(messageItem(text));
       list.hidden = false;
     };
 
@@ -61,8 +64,11 @@
         }
         const results = await searchPlaces(name);
         if (seq !== searchSeq) return;
-        if (!results.length) { showMessage(t('notFound')); return; }
-        list.replaceChildren(...results.map((r) => {
+        const kanjiHint = root.Search.needsKanjiHint(name, results);
+        if (!results.length) { showMessage(t(kanjiHint ? 'notFoundKana' : 'notFound')); return; }
+        // The hint goes above the results, where it is seen before the keyboard hides the list (#157).
+        const hint = kanjiHint ? [messageItem(t('kanjiHint'))] : [];
+        list.replaceChildren(...hint, ...results.map((r) => {
           const li = document.createElement('li');
           const btn = document.createElement('button');
           btn.type = 'button';
